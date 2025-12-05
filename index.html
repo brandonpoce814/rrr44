@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Página Web Ultra Mejorada</title>
+
+<style>
+
+    /* ==========================================
+       🎨 VARIABLES DE COLOR
+    ============================================ */
+    :root{
+        --verde: #00c063;
+        --verde-oscuro: #00984f;
+        --naranja: #ff7b00;
+        --blanco: #ffffff;
+        --gris: #f2f2f2;
+        --negro: #0f0f0f;
+        --sombra: 0 8px 25px #00000030;
+    }
+
+    /* ==========================================
+       💻 ESTILOS GENERALES
+    ============================================ */
+    body{
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: var(--gris);
+        overflow-x: hidden;
+        animation: fadeIn 0.9s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from{ opacity: 0; }
+        to{ opacity: 1; }
+    }
+
+    /* ==========================================
+       🔥 HEADER ANIMADO + DEGRADADO DINÁMICO
+    ============================================ */
+    header{
+        background: linear-gradient(120deg, var(--verde), var(--naranja));
+        background-size: 300% 300%;
+        animation: gradientMove 6s infinite alternate ease-in-out;
+        padding: 40px 20px;
+        text-align: center;
+        color: var(--blanco);
+        box-shadow: 0 4px 20px #00000040;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        transition: 0.5s;
+    }
+
+    .header-small {
+        padding: 15px 20px !important;
+        backdrop-filter: blur(6px);
+        background: rgba(0,0,0,0.4);
+    }
+
+    @keyframes gradientMove {
+        from{ background-position: 0% 50%; }
+        to{ background-position: 100% 50%; }
+    }
+
+    header h1{
+        margin: 0;
+        font-size: 2.7rem;
+        text-shadow: 3px 3px #00000030;
+        animation: pop 1s ease-out;
+    }
+
+    @keyframes pop {
+        0%{ transform: scale(0.7); opacity: 0; }
+        100%{ transform: scale(1); opacity: 1; }
+    }
+
+    header p{
+        margin: 10px 0 0;
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    /* ==========================================
+       📦 CONTENEDOR PREMIUM
+    ============================================ */
+    .contenedor{
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+        background: var(--blanco);
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: var(--sombra);
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 1s;
+    }
+
+    .show {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    /* ==========================================
+       TITULOS
+    ============================================ */
+    h2{
+        color: var(--verde-oscuro);
+        font-size: 1.8rem;
+        border-left: 10px solid var(--naranja);
+        padding-left: 12px;
+        margin-bottom: 10px;
+        transition: 0.3s;
+    }
+
+    h2:hover{
+        transform: translateX(10px);
+        color: var(--naranja);
+    }
+
+    /* ==========================================
+       FORMULARIO
+    ============================================ */
+    .formulario input, 
+    .formulario textarea{
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        border: 2px solid var(--verde);
+        border-radius: 10px;
+        transition: 0.3s;
+        font-size: 1rem;
+        background: #ffffffaa;
+        backdrop-filter: blur(5px);
+    }
+
+    .formulario input:focus, 
+    .formulario textarea:focus{
+        border-color: var(--naranja);
+        box-shadow: 0 0 12px var(--naranja);
+        transform: scale(1.03);
+    }
+
+    .btn{
+        background: var(--naranja);
+        color: var(--blanco);
+        padding: 14px 30px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 12px;
+        transition: 0.3s;
+        font-size: 1rem;
+        box-shadow: 0 4px 15px #00000040;
+    }
+
+    .btn:hover{
+        background: var(--verde);
+        transform: scale(1.1);
+    }
+
+    /* ==========================================
+       SVG
+    ============================================ */
+    .grafico svg{
+        transition: 0.5s;
+        filter: drop-shadow(0 0 5px var(--verde));
+    }
+
+    .grafico svg:hover{
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 15px var(--naranja));
+    }
+
+    /* ==========================================
+       BOTÓN IR ARRIBA
+    ============================================ */
+    #arriba{
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 50px;
+        height: 50px;
+        background: var(--naranja);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        display: none;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px #00000050;
+    }
+
+    #arriba:hover{
+        background: var(--verde);
+        transform: scale(1.2);
+    }
+
+    footer{
+        background: var(--negro);
+        color: var(--blanco);
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="typing"></h1>
+    <p>HTML • CSS • Efectos • Animaciones • Responsive</p>
+</header>
+
+<div class="contenedor scrollReveal">
+    <h2>Sobre mí</h2>
+
+    <p>Esta página fue creada como práctica profesional de HTML, CSS avanzado, animaciones, formularios, responsive y gráficos SVG.</p>
+
+    <img src="Captura de pantalla 2025-12-03 233454.png" width="100%" 
+         style="border-radius: 15px; box-shadow: var(--sombra); margin-top: 10px;">
+    
+    <h2>Formulario de contacto</h2>
+    <form class="formulario scrollReveal">
+        <label>Nombre:</label>
+        <input type="text" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" required>
+
+        <label>Mensaje:</label>
+        <textarea rows="4" required></textarea>
+
+        <button class="btn">Enviar</button>
+    </form>
+
+    <h2>Gráfico en HTML (SVG)</h2>
+    <div class="grafico scrollReveal" style="text-align:center;">
+        <svg width="210" height="210">
+            <circle cx="105" cy="105" r="85" fill="var(--verde)"></circle>
+            <text x="65" y="120" font-size="28" fill="white" style="font-weight:bold;">SVG</text>
+        </svg>
+    </div>
+
+</div>
+
+<!-- BOTÓN VOLVER ARRIBA -->
+<div id="arriba">↑</div>
+
+<footer>
+   
+</footer>
+
+<!-- ==========================================
+     🧠 SCRIPTS
+=========================================== -->
+<script>
+
+    /* ⌨️ EFECTO DE ESCRITURA AUTOMÁTICA */
+    const texto = "Mi Página Web ";
+    let i = 0;
+
+    function escribir(){
+        if(i < texto.length){
+            document.getElementById("typing").innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(escribir, 80);
+        }
+    }
+    escribir();
+
+
+    /* 🔥 ANIMACIONES AL HACER SCROLL */
+    const reveals = document.querySelectorAll(".scrollReveal");
+
+    function revelarScroll(){
+        reveals.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            const height = window.innerHeight - 120;
+
+            if(top < height){
+                el.classList.add("show");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", revelarScroll);
+
+
+    /* 🔝 MOSTRAR BOTÓN IR ARRIBA */
+    const botonArriba = document.getElementById("arriba");
+
+    window.addEventListener("scroll", () => {
+        botonArriba.style.display = (window.scrollY > 300) ? "flex" : "none";
+    });
+
+    botonArriba.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* 📉 HEADER SE ACHICA AL BAJAR */
+    window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+
+        if(window.scrollY > 50){
+            header.classList.add("header-small");
+        } else {
+            header.classList.remove("header-small");
+        }
+    });
+
+</script>
+
+</body>
+</html>
